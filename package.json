@@ -1,0 +1,17 @@
+{
+  "name": "agent-readable-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The design system of The Planner, written so a coding agent can follow it",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "npm run tokens && npm run decisions && npm test",
+    "tokens": "node scripts/check-tokens.js",
+    "impact": "node scripts/token-impact.js",
+    "audit": "node scripts/audit-code.js",
+    "decisions": "node scripts/decisions.js",
+    "decisions:write": "node scripts/decisions.js --write",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "D-001",
+    "date": "2026-09-09",
+    "title": "Blue is only for links",
+    "context": "Every interactive element had been painted blue, to show what could be clicked.",
+    "decision": "Blue is for text links and the sort icon in tables. Buttons and row controls have their own colours.",
+    "reason": "When everything calls for attention, nothing does.",
+    "rejected": [{ "idea": "Blue for everything interactive", "why": "It flattened the hierarchy" }],
+    "tokens": ["semantic.link.default"],
+    "status": "active"
+  },
+  {
+    "id": "D-002",
+    "date": "2026-09-09",
+    "title": "Notes save themselves",
+    "context": "Notes about a band needed a click on a button to be saved.",
+    "decision": "Notes are saved after a pause in typing, on leaving the field and on closing the panel. An indicator says \"Saving…\" and then \"Saved\".",
+    "reason": "With a button, people wondered where the note had gone.",
+    "rejected": [{ "idea": "A \"Save notes\" button", "why": "People wondered where the note had gone. Notes now save themselves and say so" }],
+    "tokens": [],
+    "status": "active"
+  },
+  {
+    "id": "D-003",
+    "date": "2026-09-11",
+    "title": "Error text uses a lighter red than error borders",
+    "context": "The same red was used for error text and for borders. As text on surface.floating it gave 3.78:1.",
+    "decision": "Error text and icons use red.250. Borders keep red.325.",
+    "reason": "Text needs 4.5:1 and red.250 gives 5.36:1. Borders only need 3:1, so they keep the stronger red.",
+    "rejected": [{ "idea": "`red.300` for error text", "why": "It gives 4.47:1, just short of AA" }],
+    "tokens": ["semantic.feedback.error", "semantic.input.border-error"],
+    "status": "active"
+  },
+  {
+    "id": "D-004",
+    "date": "2026-09-11",
+    "title": "One set of categories for the whole app",
+    "context": "Past editions were given their own categories: Seen, Not seen and Interested.",
+    "decision": "The same four categories work for past and future editions.",
+    "reason": "The four words work whether or not you went to that edition.",
+    "rejected": [{ "idea": "Separate category names for past editions", "why": "One vocabulary has to work everywhere" }],
+    "tokens": [],
+    "status": "active"
+  },
+  {
+    "id": "D-005",
+    "date": "2026-09-14",
+    "title": "\"Skip\" becomes \"Nope\"",
+    "context": "The label sits in a small pill next to the band name, and has to make sense for past and future editions.",
+    "decision": "The fourth category is called \"Nope\".",
+    "reason": "It is as short as \"Skip\" and sounds like the rest of the app.",
+    "rejected": [
+      { "idea": "\"Skip\" as a category", "why": "Too bland. \"Nope\" is just as short and has more character" },
+      { "idea": "\"Hard pass\" and \"Not for me\"", "why": "Too long for the pill" }
+    ],
+    "tokens": ["semantic.category.nope.background"],
+    "status": "active"
+  },
+  {
+    "id": "D-006",
+    "date": "2026-09-14",
+    "title": "Missing data is content, not a disabled control",
+    "context": "The dash that means \"no data\" used text.disabled and gave 1.4:1. It was almost invisible.",
+    "decision": "The dash uses text.soft. text.disabled is only for controls that are actually disabled.",
+    "reason": "The dash tells people something: we don't have this. They have to be able to read it.",
+    "rejected": [],
+    "tokens": ["semantic.text.soft", "semantic.text.disabled"],
+    "status": "active"
+  },
+  {
+    "id": "D-007",
+    "date": "2026-09-24",
+    "title": "A lilac background for The Archive",
+    "context": "The section with past editions used the same surfaces as the current lineup.",
+    "decision": "The Archive gets its own lilac surfaces, and its chips, inputs and buttons follow.",
+    "reason": "Not written down at the time. It was undone four days later.",
+    "rejected": [],
+    "tokens": [],
+    "status": "superseded",
+    "supersededBy": "D-010"
+  },
+  {
+    "id": "D-008",
+    "date": "2026-09-24",
+    "title": "One loading state for the whole app",
+    "context": "Tables loaded with grey skeletons and sign-up loaded with rotating phrases.",
+    "decision": "Every page loads with the rotating phrases. Buttons keep saying what they are doing.",
+    "reason": "Two ways of waiting for the same thing. One is enough.",
+    "rejected": [{ "idea": "Grey skeletons while loading", "why": "Replaced by a single loading state for the whole app" }],
+    "tokens": [],
+    "status": "active"
+  },
+  {
+    "id": "D-009",
+    "date": "2026-09-24",
+    "title": "The listen link looks like a link",
+    "context": "The link to the band's music imitated a player, with a play button and a progress bar.",
+    "decision": "One row with the name of the platform and an external link arrow.",
+    "reason": "None of it worked. It was a link in disguise.",
+    "rejected": [{ "idea": "A player-style card for the listen link", "why": "It showed a play button and a progress bar that did nothing. It was a link in disguise" }],
+    "tokens": [],
+    "status": "active"
+  },
+  {
+    "id": "D-010",
+    "date": "2026-09-28",
+    "title": "All sections share the same surfaces",
+    "context": "The lilac background of The Archive didn't convince in use.",
+    "decision": "The Archive goes back to the surfaces and controls of the lineup.",
+    "reason": "The colours follow one logic in the whole app: the one of the lineup.",
+    "rejected": [{ "idea": "A different background colour for one section", "why": "It didn't convince. All sections share the same surfaces" }],
+    "tokens": ["semantic.surface.page", "semantic.surface.flat"],
+    "status": "active",
+    "supersedes": "D-007"
+  },
+  {
+    "id": "D-011",
+    "date": "2026-09-28",
+    "title": "On phones, tables become cards",
+    "context": "Someone sent a screenshot from their phone: they had to scroll the table sideways to sort a band.",
+    "decision": "Below 768px each band is a card, with its four categories always visible.",
+    "reason": "Sorting bands is what people come to do. It can't be off screen.",
+    "rejected": [{ "idea": "A table that scrolls sideways on phones", "why": "It hid the one thing people came to do" }],
+    "tokens": ["layout.breakpoint-tablet"],
+    "status": "active"
+  },
+  {
+    "id": "D-012",
+    "date": "2026-09-30",
+    "title": "Three types of button",
+    "context": "The primary was coral, the secondary was a lilac fill and there was a separate ghost style.",
+    "decision": "Primary with a lilac fill, secondary with an outline, tertiary with neither. The primary gets lighter on hover.",
+    "reason": "One main action per view. The hover gets lighter because the label is black: the darker one, lilac.550, gave 2.3:1.",
+    "rejected": [{ "idea": "Coral as the button colour", "why": "Replaced when the buttons were reduced to three types" }],
+    "tokens": ["semantic.button.primary.background", "semantic.button.primary.background-hover", "semantic.accent.default"],
+    "status": "active"
+  },
+  {
+    "id": "D-013",
+    "date": "2026-10-02",
+    "title": "Categories as a muted rating scale",
+    "context": "The category colours were bright and looked childish next to the rest of the app.",
+    "decision": "Lilac for Sacred, sage for Worth it, gold for Maybe and dark orange for Nope.",
+    "reason": "They have to be told apart in a long table without shouting.",
+    "rejected": [
+      { "idea": "A single-colour scale for the categories", "why": "The steps couldn't be told apart" },
+      { "idea": "Dark category fills with light text", "why": "\"Nope\" got lost on the phone" }
+    ],
+    "tokens": ["semantic.category.sacred.background", "semantic.category.worth-it.background", "semantic.category.maybe.background", "semantic.category.nope.background"],
+    "status": "active"
+  },
+  {
+    "id": "D-014",
+    "date": "2026-12-23",
+    "title": "A test compares the tokens with the CSS",
+    "context": "tokens.json still said the primary button was coral, almost three months after it changed.",
+    "decision": "The app has a test that fails when tokens.json and the CSS disagree.",
+    "reason": "Agents read one file and people see the other. Nobody notices the difference by looking.",
+    "rejected": [],
+    "tokens": [],
+    "status": "active"
+  }
+]

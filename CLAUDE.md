@@ -16,17 +16,20 @@ Tell me when:
 ## Before touching the interface
 
 Read these, in this order:
-1. `docs/design.md`: decisions and their reasons
-2. `docs/components.md`: what already exists
-3. `tokens/tokens.json`: values, and what each one is for
+1. `docs/guardrails.md`: what you never do without asking. It wins over everything else
+2. `docs/design.md`: decisions and their reasons
+3. `docs/components.md`: what already exists
+4. `tokens/tokens.json`: values, and what each one is for
+5. `docs/definition-of-done.md`: what the result will be checked against
 
 ## Design rules
 
 - **Use semantic tokens only.** Never a raw hex, and never a step of a ramp directly in a component.
 - **If a value doesn't exist, stop and ask.** Don't pick the closest one and don't create a new one.
+- **Before changing a token, run `npm run impact -- <token>`** and say what it reaches.
 - **Look in the catalogue before building a component.** If one almost fits, propose extending it.
 - **Don't bring back a rejected idea.** `docs/design.md` records what was tried and dropped. If you think the reason no longer holds, say so and wait.
-- **Keep the documents up to date in the same change.** A new decision goes in `docs/design.md`, a new or changed component in `docs/components.md`, and a new value in both `tokens/tokens.json` and the CSS.
+- **Keep the documents up to date in the same change.** A new decision goes in `docs/design.md` and, with its date and what was rejected, in `decisions/log.json`; a new or changed component in `docs/components.md`; a new value in both `tokens/tokens.json` and the CSS.
 
 ## Product rules
 
@@ -43,7 +46,8 @@ Read these, in this order:
 
 ## Before asking for review
 
-1. The build passes, the tests pass and the console is clean.
+1. The build passes, the tests pass and the console is clean. So do `npm run check` and `npm run audit -- <files>`.
 2. You have opened the change in a browser and used it.
-3. The reviewers that fit the change have read it (`.claude/agents/`). Choose the ones whose subject the change touches directly, not all of them.
-4. Anything they mark as blocking is fixed.
+3. If you built or changed a component, `verify-component` has checked it in a fresh context.
+4. The reviewers that fit the change have read it (`.claude/agents/`). Choose the ones whose subject the change touches directly, not all of them.
+5. Anything they mark as blocking is fixed.

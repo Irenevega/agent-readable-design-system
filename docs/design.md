@@ -142,15 +142,22 @@ The bar is WCAG 2.2 AA.
 
 ## Tried and dropped
 
-Don't propose these again without a new reason.
+Don't propose these again without a new reason. The full story of each one, with its date, is in [`decisions/log.json`](../decisions/log.json).
 
-| Idea | Why it was dropped |
-|---|---|
-| Blue for everything interactive | It flattened the hierarchy |
-| Coral as the button colour | Replaced when the buttons were reduced to three types |
-| A different background colour for one section | It didn't convince. All sections share the same surfaces |
-| Separate category names for past editions | One vocabulary has to work everywhere |
-| "Skip" as a category | Too bland. "Nope" is just as short and has more character |
-| A player-style card for the listen link | It showed a play button and a progress bar that did nothing. It was a link in disguise |
-| A "Save notes" button | People wondered where the note had gone. Notes now save themselves and say so |
-| Grey skeletons while loading | Replaced by a single loading state for the whole app |
+<!-- decisions:start · written from decisions/log.json by npm run decisions:write -->
+| Idea | Why it was dropped | Decision |
+|---|---|---|
+| Blue for everything interactive | It flattened the hierarchy | D-001 |
+| A "Save notes" button | People wondered where the note had gone. Notes now save themselves and say so | D-002 |
+| `red.300` for error text | It gives 4.47:1, just short of AA | D-003 |
+| Separate category names for past editions | One vocabulary has to work everywhere | D-004 |
+| "Skip" as a category | Too bland. "Nope" is just as short and has more character | D-005 |
+| "Hard pass" and "Not for me" | Too long for the pill | D-005 |
+| Grey skeletons while loading | Replaced by a single loading state for the whole app | D-008 |
+| A player-style card for the listen link | It showed a play button and a progress bar that did nothing. It was a link in disguise | D-009 |
+| A different background colour for one section | It didn't convince. All sections share the same surfaces | D-010 |
+| A table that scrolls sideways on phones | It hid the one thing people came to do | D-011 |
+| Coral as the button colour | Replaced when the buttons were reduced to three types | D-012 |
+| A single-colour scale for the categories | The steps couldn't be told apart | D-013 |
+| Dark category fills with light text | "Nope" got lost on the phone | D-013 |
+<!-- decisions:end -->
