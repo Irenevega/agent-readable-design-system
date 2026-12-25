@@ -52,8 +52,21 @@ const luminance = (hex) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-/** WCAG contrast ratio between two #rrggbb colours. */
+/** What a see-through colour looks like on top of another: color-mix(…, #x 45%, transparent) on a #rrggbb. */
+export function over(colour, background) {
+  const mix = colour.match(/^color-mix\(in srgb, (#[0-9a-f]{6}) ([\d.]+)%, transparent\)$/i);
+  if (!mix) return colour;
+  const channel = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
+  const alpha = mix[2] / 100;
+  return `#${[1, 3, 5]
+    .map((i) => Math.round(channel(mix[1], i) * alpha + channel(background, i) * (1 - alpha)))
+    .map((c) => c.toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+/** WCAG contrast ratio between a colour and the #rrggbb behind it. */
 export function contrast(a, b) {
+  a = over(a, b);
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (light + 0.05) / (dark + 0.05);
 }

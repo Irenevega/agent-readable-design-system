@@ -1,6 +1,6 @@
 // What changes if I change this token? Follows references in both layers.
 //
-//   npm run impact -- color.lilac.325
+//   npm run impact -- color.coral.325
 //   npm run impact -- semantic.text.default
 
 import { loadTokens, refs, resolve } from "./lib/tokens.js";
@@ -26,7 +26,7 @@ if (import.meta.main ?? process.argv[1]?.endsWith("token-impact.js")) {
   const tokens = loadTokens();
   const target = process.argv[2];
   if (!tokens.has(target)) {
-    console.log(target ? `✗ ${target} doesn't exist` : "Say which token: npm run impact -- color.lilac.325");
+    console.log(target ? `✗ ${target} doesn't exist` : "Say which token: npm run impact -- color.coral.325");
     process.exitCode = 1;
   } else {
     const found = impact(tokens, target);

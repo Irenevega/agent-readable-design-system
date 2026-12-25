@@ -4,6 +4,23 @@ What already exists. Look here before building anything new.
 
 Every entry answers the same questions: what it is for, its variants and states, how it behaves, how to write its content and what makes it accessible. The decisions behind them are in [`design.md`](design.md).
 
+## Screen header
+
+**Use it for** the top of every screen.
+
+**Anatomy.** Small label, headline, dark symbol, a line of marks, the live image inside a red frame with its pause button, and a column of data.
+
+**Rules**
+- The headline shrinks to fit its longest word.
+- One symbol per screen. A row of small ones was tried as decoration and removed.
+- Marks and symbols are hidden from screen readers.
+
+## Pause button
+
+**Use it for** anything that moves on its own for more than five seconds.
+
+**Rule.** It sits on the image it stops. The choice applies to the whole app and is remembered.
+
 ## Button
 
 **Use it for** a direct action. One primary per view.
@@ -15,10 +32,11 @@ Every entry answers the same questions: what it is for, its variants and states,
 | Tertiary | Actions that shouldn't compete |
 | Destructive | Deleting an account, and nothing else |
 
-**Sizes.** 48px high in forms and panels, 36px in table toolbars, 32px in compact controls.
+**Sizes.** 56px high in forms and panels, 40px in table toolbars.
 
 **States**
-- Hover and pressed: the primary gets lighter; the others take `surface.hover`.
+- Hover: the primary takes the print red; the secondary fills up from left to right.
+- Pressed: it goes down 2px.
 - Focus: `shadow.focus-ring`.
 - Disabled: `button.*.text-disabled` and the "not allowed" cursor.
 - Loading: disabled, with the label changed to "Saving…". It must always come back, also when the request fails.
@@ -33,7 +51,7 @@ Every entry answers the same questions: what it is for, its variants and states,
 
 | State | Change |
 |---|---|
-| Enabled | `input.background`, no visible border |
+| Enabled | `input.background`, hairline |
 | Hover | `input.border-hover` |
 | Pressed | `input.background-pressed` |
 | Focused | `input.background-focus` and a 1.5px `input.border-focus` |
@@ -48,6 +66,8 @@ Every entry answers the same questions: what it is for, its variants and states,
 
 **Use it for** turning an option on or off.
 
+**Anatomy.** A square, crossed when it is on.
+
 **Rule.** Never ticked by default.
 
 ## Category dropdown
@@ -55,11 +75,11 @@ Every entry answers the same questions: what it is for, its variants and states,
 **Use it for** sorting a band from a table row into Sacred, Worth it, Maybe or Nope.
 
 **Behaviour**
-- Empty, it looks like an input. Once chosen, it takes the category's colours.
+- Empty, it is an outline that says "Select". Once chosen, it takes the category's ink.
 - Choosing the current option again only closes the menu. "Unclassified" is what clears it. Clearing on a second click was changed after testing it in production.
 - The menu opens above the table, so the table never cuts it off.
 
-**Accessibility.** `listbox` with `option`. Opening moves focus to the current option. Arrows move through the list and wrap around, Home and End go to the ends, Esc and Tab close, and focus returns to the button.
+**Accessibility.** The button names its band: "Category for Neurosis: Select". `listbox` with `option`. Opening moves focus to the current option. Arrows move through the list and wrap around, Home and End go to the ends, Esc and Tab close, and focus returns to the button.
 
 ## Chips and tags
 
@@ -68,11 +88,11 @@ They look alike and do different jobs.
 | Type | Use | Interactive |
 |---|---|---|
 | Filter chip | Adds or removes a table filter | Yes |
-| Status tag | "Attended" (`tag.positive`), "Going" (`tag.current`) | No |
-| Current edition tag | A band that plays this year, seen from anywhere else | No |
-| Editorial pill | Dates and venue in a page header. Thin outline, label family | No |
+| Attendance tag | "Attended", "Going" (`tag.positive`). Only when the answer is yes: with 27 editions, marking every "no" would weigh too much | No |
+| Current edition tag | A band that plays this year, seen from anywhere else. Solid light (`tag.neutral`) | No |
+| Data tag | Genre, day, country. Thin outline, monospaced | No |
 
-**Sizes.** Tags 22px high, filter chips 32px.
+**Sizes.** Tags 22px high, filter chips 40px.
 
 **Content.** One or two words.
 
@@ -89,6 +109,14 @@ They look alike and do different jobs.
 **Rule.** Two initials at most. Guests get "XX". Only registered users can upload a photo.
 
 **Accessibility.** In the header it is a button, and its accessible name includes the visible one.
+
+## Band search
+
+**Use it for** finding a band in any edition, from any screen.
+
+**Behaviour.** It covers the whole screen at every size. Results are grouped by band, with one chip per year. What was typed stays as a filter when it closes over the lineup.
+
+**Accessibility.** Focus stays inside, Esc closes it from anywhere, and focus returns to the button that opened it, also after closing a band opened from here.
 
 ## Alert
 
@@ -117,7 +145,7 @@ They look alike and do different jobs.
 
 **Use it for** detail that shouldn't take people away from where they are: a band's page, the account.
 
-**Anatomy.** `scrim.default` behind, `surface.floating` panel on the right at full height, close button at the top. 834px wide at most for a band, 511px for the account.
+**Anatomy.** `scrim.default` behind, `surface.raised` panel on the right at full height, close button at the top. 834px wide at most for a band, 511px for the account.
 
 **Accessibility**
 - `role="dialog"` with `aria-modal` and a name.
@@ -128,7 +156,7 @@ They look alike and do different jobs.
 
 **Use it for** a short task or decision in the centre of the screen.
 
-**Anatomy.** 480px wide, `surface.floating`, 12px corners, close button at the top right.
+**Anatomy.** 480px wide, `surface.raised` with an outline, close button at the top right.
 
 **Rule.** Never open one on top of another panel. Deleting an account replaces the content of the panel it starts from.
 
@@ -150,7 +178,7 @@ They look alike and do different jobs.
 
 **Use it for** one past edition in the archive grid.
 
-**Anatomy.** Square poster, year in the display family, number of bands and an optional status tag. Square corners and a thin line.
+**Anatomy.** Square poster with a hairline that turns red on hover, year as a headline, number of bands and the attendance tag if you went.
 
 **Behaviour.** If the poster fails to load, the placeholder takes its place.
 
@@ -164,6 +192,8 @@ They look alike and do different jobs.
 | Current or future | Going | Not going |
 
 **Why it changes.** "Attended" makes no sense for something that hasn't happened yet. There it is an intention, not a memory.
+
+**Behaviour.** "Yes" is sage and "no" is rust. While the answer is loading neither is marked: for a moment it used to show a "no" that wasn't true.
 
 **Accessibility.** `radiogroup`.
 

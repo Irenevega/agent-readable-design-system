@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { createAudit } from "./audit-code.js";
 import { checkTokens } from "./check-tokens.js";
 import { checkLog } from "./decisions.js";
-import { loadTokens, root } from "./lib/tokens.js";
+import { contrast, loadTokens, over, root } from "./lib/tokens.js";
 import { impact } from "./token-impact.js";
 
 const tokens = loadTokens();
@@ -38,11 +38,17 @@ test("the token check catches a broken reference, a loose colour and low contras
   const error = "semantic.feedback.error";
   assert.match(checkTokens(changed(error, { value: "{color.red.999}" })).problems[0], /doesn't exist/);
   assert.match(checkTokens(changed(error, { value: "#fe887c" })).problems[0], /loose colour/);
-  assert.ok(checkTokens(changed(error, { value: "{color.red.325}" })).problems.some((p) => p.includes("3.78:1")));
+  assert.ok(checkTokens(changed(error, { value: "{color.red.325}" })).problems.some((p) => p.includes("4.05:1")));
+});
+
+test("a see-through colour is measured on top of what is behind it", () => {
+  const line = "color-mix(in srgb, #ffffff 50%, transparent)";
+  assert.equal(over(line, "#000000"), "#808080");
+  assert.equal(contrast(line, "#000000"), contrast("#808080", "#000000"));
 });
 
 test("impact follows references through the semantic layer", () => {
-  assert.equal(impact(tokens, "color.white").get("semantic.button.secondary.text"), "semantic.text.default");
+  assert.equal(impact(tokens, "color.ash.150").get("semantic.button.secondary.text"), "semantic.text.default");
 });
 
 test("the log catches a replacement that only one side knows about", () => {

@@ -12,8 +12,8 @@ An agent does none of that. It reads what is in the repository, and where the re
 
 So I stopped documenting only what things look like and started writing down three more things:
 
-- **What each value is for.** `#39404f` tells an agent nothing. "Disabled controls only, never content" tells it when to stop.
-- **Why the decision was made.** An agent that knows blue is reserved for links, and that making everything blue was tried and flattened the hierarchy, will not suggest it again.
+- **What each value is for.** `#66625d` tells an agent nothing. "Disabled controls only, never content" tells it when to stop.
+- **Why the decision was made.** An agent that knows red is only for marks, and that it stops marking when it is everywhere, will not paint a paragraph with it.
 - **What to do when there is no answer.** Stop and ask. Don't invent a step that isn't on the ramp.
 
 ## What's here
@@ -47,11 +47,11 @@ You need Node 20 or later. There is nothing to install.
 
 ```bash
 npm run check
-npm run impact -- color.lilac.325
+npm run impact -- color.coral.325
 npm run audit -- examples/form-error.before.tsx
 ```
 
-The first one checks the tokens, their contrast and the decision log. The second says what changes if that lilac changes. The third fails on purpose: it reads a component written without the system and names the way out of each mistake.
+The first one checks the tokens, their contrast and the decision log. The second says what changes if that red changes. The third fails on purpose: it reads a component written without the system and names the way out of each mistake.
 
 ```
 ✗ examples/form-error.before.tsx:4  #fe4d45  loose colour
@@ -62,7 +62,9 @@ The first one checks the tokens, their contrast and the decision log. The second
 
 ## What I learned
 
-**A second copy of the truth goes stale.** The app's primary button changed from coral to lilac in September 2026. The JSON file meant for agents still said coral in December. Nobody noticed, because the app looked right. Now a test in the app compares the tokens with the CSS and fails if they disagree.
+**A second copy of the truth goes stale.** The app's primary button changed from coral to lilac in September 2026. The JSON file meant for agents still said coral in December. Nobody noticed, because the app looked right. So I added a test that compares the tokens with the CSS and fails if they disagree.
+
+**An exception outlives the trial it was made for.** The day after writing that test I started a new identity. While it was on trial it redefined 66 tokens in its own file, so the test skipped that file. The trial went to production, the test stayed green and the JSON was out of date again. Now it reads every file and has no exceptions ([D-024](decisions/log.json)).
 
 **More reviewers isn't better.** I once ran nine on a single change. They used about 750,000 tokens and ended the session. With two per change, around 60,000 tokens, they still find real problems. Now each change gets the two to four that fit it.
 

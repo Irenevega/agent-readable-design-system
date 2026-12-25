@@ -10,17 +10,16 @@
 import { contrast, loadTokens, refs, resolve } from "./lib/tokens.js";
 
 const LOOSE_COLOURS_ALLOWED = {
-  "semantic.focus.ring": "the only colour outside the ramps",
   "semantic.scrim.default": "black with transparency",
   "semantic.scrim.strong": "black with transparency",
 };
 
-const surfaces = ["page", "flat", "raised", "floating"].map((s) => `surface.${s}`);
+const surfaces = ["page", "flat", "raised", "hover"].map((s) => `surface.${s}`);
 const categories = ["sacred", "worth-it", "maybe", "nope"];
 
 // [foreground, backgrounds, minimum]. Text needs 4.5:1; icons and control borders, 3:1.
 const PAIRS = [
-  ["text.default", [...surfaces, "surface.hover"], 4.5],
+  ["text.default", surfaces, 4.5],
   ["text.soft", surfaces, 4.5],
   ["link.default", surfaces, 4.5],
   ["feedback.error", surfaces, 4.5],
@@ -29,10 +28,13 @@ const PAIRS = [
   ["input.text", ["input.background", "input.background-pressed", "input.background-focus"], 4.5],
   ["input.placeholder", ["input.background", "input.background-pressed", "input.background-focus"], 4.5],
   ...categories.map((c) => [`category.${c}.text`, [`category.${c}.background`, `category.${c}.background-hover`], 4.5]),
-  ["text.on-bright", ["tag.positive", "tag.current", "tag.neutral"], 4.5],
+  ["text.on-bright", ["tag.positive", "tag.neutral"], 4.5],
+  ["tag.negative-text", ["tag.negative"], 4.5],
   ["banner.text", ["banner.background"], 4.5],
   ["border.default", surfaces, 3],
   ["feedback.info", surfaces, 3],
+  ["accent.default", surfaces, 3],
+  ["focus.ring", surfaces, 3],
   ["input.border-error", ["input.background"], 3],
   ["input.border-success", ["input.background"], 3],
 ];

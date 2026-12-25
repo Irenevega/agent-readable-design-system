@@ -13,53 +13,76 @@ Contrast ratios are calculated from the tokens with the WCAG formula.
 - **Desktop, tablet and phone all matter.** Every screen has to work at 375px, 768px and 1280px.
 - **No made-up facts.** Unverified data stays blank.
 
+## Identity
+
+The interface is **a printed technical sheet**: almost black, warm, with paper grain, hairlines, very heavy headlines, monospaced data and registration marks in one red. Everything is square. There is no glass, no shadow and no rounded corner.
+
+- **The red marks.** It doesn't decorate and it isn't read. If it is everywhere, it stops marking.
+- **One large light thing per screen:** the main action.
+- **A surface is separated by a line,** not by a shadow.
+- **Festival posters keep their own colours.** They belong to their illustrators, so they are never tinted or cropped into shapes.
+- **Marks can say something.** The row of braille spells the title of the screen, the ruler fills up with the bands you have sorted, and the echoing figure is the countdown.
+- **Symbols are checked for what they mean.** Each screen has a dark one: crosses, a moon, thorns, an eye. No runes, no black suns, no cross over a crescent. In heavy music these are easy to confuse with hate symbols.
+
+### Images and movement
+
+Every image is drawn by code in the same grid of dots, all the same size.
+
+- **Nothing moves with the scroll or the pointer.** It was dizzying. The pointer only lights up the dots it passes over.
+- Every screen with a live image has a **pause button on the image** (WCAG 2.2.2), and the choice applies to the whole app.
+- One curve and three durations (`mineral.motion.*`): it starts fast and settles slowly.
+
 ## Colour
 
-**Never hardcode a colour.** Components use semantic tokens. If the one you need doesn't exist, stop and ask: the step is created in the design file first and used in code afterwards. The one colour outside the ramps is the focus ring blue.
+**Never hardcode a colour.** Components use semantic tokens. If the one you need doesn't exist, stop and ask.
+
+The interface draws from one ramp, `ash`: a warm grey. Colour appears only where it means something: the red marks, the categories, errors and success. The group called `mineral` in the tokens is the base that the semantic layer points to.
 
 ### Surfaces
 
-Depth comes from lighter surfaces, not from shadows. The closer a layer is, the lighter it gets.
-
 | Token | Use |
 |---|---|
-| `surface.page` | Behind the content |
-| `surface.flat` | Header, footer, public screens |
-| `surface.raised` | Cards and inputs |
-| `surface.floating` | Navigation, side panels, dialogs, alerts |
-| `surface.hover` | Row and ghost-button hover, image placeholder |
+| `surface.page` | Behind everything |
+| `surface.raised` | Plates: panels, menus, dialogs |
+| `surface.hover` | Under the pointer, image placeholder |
 
-### Blue is only for links
+**There is no white.** `text.default` is a warm light grey, 10.8:1 on the page. Pure white glared, and next to it every other grey looked blue.
 
-`link.default` is for text links and the sort icon in tables. Painting every interactive element blue was tried and reverted, because the hierarchy went flat: when everything calls for attention, nothing does.
+### One red
 
-Two other blues have their own job. `tag.current` marks the current edition and `feedback.info` marks informative alerts.
+`mineral.red` (`coral.325`) is for lines, frames, marks, the current section, the progress bar and the answer to the pointer. It is not a text colour.
 
-### The error red has two steps
+It is **not the error colour** either. Errors are lighter and always come with an icon and a sentence:
 
 | Token | Step | Use |
 |---|---|---|
 | `feedback.error` | `red.250` | Text and icons |
 | `input.border-error` | `red.325` | Borders |
 
-As text on `surface.floating`, `red.325` gives 3.78:1 and AA asks for 4.5:1. `red.300` gives 4.47:1, still short. `red.250` gives 5.36:1. The border keeps the stronger red because borders only need 3:1.
+As text on `surface.hover`, `red.325` gives 4.05:1 and AA asks for 4.5:1. `red.250` gives 5.74:1. The border keeps the stronger red because borders only need 3:1.
 
 ### Disabled is not the same as secondary
 
-`text.disabled` gives between 1.2:1 and 1.8:1, depending on the surface. It was once used for the dash that means "no data", and the dash was almost invisible. That dash is content, so it uses `text.soft`. Keep `text.disabled` for controls that are actually disabled.
+`text.disabled` gives between 2.2:1 and 3.2:1, depending on the surface. It was once used for the dash that means "no data", and the dash was almost invisible. That dash is content, so it uses `text.soft`. Keep `text.disabled` for controls that are actually disabled.
 
 ### Categories
 
-Users sort bands into four groups. The colours work as a muted rating scale: visible in a long table without shouting.
+Users sort bands into four groups. The colours work like printing inks, visible at a glance in a long table.
 
 | Label | Background | Text | Contrast |
 |---|---|---|---|
-| Sacred | `lilac.325` | black | 6.0:1 |
-| Worth it | `sage.250` | black | 8.8:1 |
-| Maybe | `gold.300` | black | 7.5:1 |
-| Nope | `coral.450` | white | 6.3:1 |
+| Sacred | `gold.200` | dark | 10.1:1 |
+| Worth it | `sage.325` | dark | 6.1:1 |
+| Maybe | `ash.375` | dark | 4.9:1 |
+| Nope | `coral.450` | light | 5.4:1 |
 
-The same four labels work across the whole app, for past and future editions. A separate set for past editions was tried and dropped the same day.
+Maybe has no colour because it isn't an answer yet. Each one also carries a symbol and its name, so nothing depends on colour alone (WCAG 1.4.1).
+
+The same four labels work across the whole app, for past and future editions. Attendance uses the same sage and rust.
+
+### Links
+
+Links are told apart by their underline, not by colour.
 
 ## Buttons
 
@@ -67,11 +90,11 @@ There are three types and no more:
 
 | Type | Look | Use |
 |---|---|---|
-| Primary | Lilac fill, black label | The main action. One per view |
+| Primary | Solid light, dark label | The main action. One per view |
 | Secondary | Outline, no fill | Supporting actions |
 | Tertiary | No outline or fill until hover | Actions that shouldn't compete |
 
-**The primary gets lighter on hover, not darker.** The label is black. The earlier hover, `lilac.550`, dropped the contrast to 2.3:1. The current one gives 10:1.
+**The primary turns red on hover.** The label stays dark: 11.4:1 at rest, 5.2:1 on hover.
 
 **There is one exception.** Deleting an account uses an outline and label in `feedback.error`. It is easy to find and doesn't look like the recommended option.
 
@@ -79,31 +102,32 @@ There are three types and no more:
 
 | Family | Token | Use |
 |---|---|---|
-| Montserrat | `font.family.body` | All interface text |
-| Grenze Gotisch | `font.family.display` | Page headlines, empty states, wordmark |
-| Cinzel | `font.family.title` | Editorial section titles, in spaced capitals |
-| Federo | `font.family.label` | Small editorial labels, in spaced capitals |
-| Bodoni Moda | `font.family.figure` | Years and big figures |
+| Archivo | `font.family.body` | Headlines: weight 750, width 112%, capitals, tight. Reading text: regular, sentence case |
+| Chivo Mono | `font.family.mono` | Data, labels, tags, navigation and buttons, in capitals |
 
-**Anything that has to be read uses Montserrat.** That covers alerts, errors, confirmations and everything irreversible. Legibility comes before tone.
+**Anything that has to be read is set in sentence case.** That covers descriptions, alerts, errors, confirmations and everything irreversible. Legibility comes before tone.
 
-**On phones, small text goes up two steps.** Below 768px, 12px becomes 14, 14 becomes 16, 16 becomes 18 and 11 becomes 13. The desktop scale looked too small on a real phone.
+**Headlines shrink to fit their longest word.** Archivo is very wide at this setting, and band names are not up to us: RHODODENDRON didn't fit on a phone. The size is the smallest of the scale's value and the width available divided by the letters of the longest word.
 
-Fonts are served by the app itself, so no third party receives the visitor's IP address.
+**On phones, small text goes up two steps.** Below 768px, 12px becomes 14, 14 becomes 16 and 16 becomes 18. The desktop scale looked too small on a real phone.
+
+Both fonts are open source (SIL OFL) and served by the app itself, so no third party receives the visitor's IP address.
 
 ## Layout
 
-- The page is fluid up to 2200px. Tables and grids use the space.
+- The page is fluid up to 1920px. Tables and grids use the space.
+- **Screen header:** headline, symbol and framed image on the left, a column of data on the right. Below 1024px the column goes underneath.
 - **Below 768px,** tables become cards and navigation moves to the bottom. A table that scrolls sideways hid the one thing people came to do, which is sort bands.
 - **From 768px to 1279px,** tables drop the secondary columns.
 - **From 1280px,** tables show every column.
-- Corners: 4px on buttons and tags, 8px on inputs, 12px on cards and dialogs. Editorial boxes and edition cards are square.
+- Every corner is square.
+- **Measure overlaps at 1024px, 1280px and 1366px too.** A symbol sat on top of the data exactly on laptops, and nobody saw it at 375, 768 or 1440.
 
 ## Icons
 
 - One icon library, plus a few of our own where the library has nothing suitable.
 - Decorative icons are hidden from screen readers.
-- A semi-transparent icon never goes below 0.6 opacity. At 0.5, the show-password eye measured 2.87:1; icons need 3:1.
+- Icons inside a field are never semi-transparent. At 0.6 opacity the show-password eye measured 2.6:1; icons need 3:1.
 
 ## Voice
 
@@ -136,6 +160,7 @@ The bar is WCAG 2.2 AA.
 - The smallest clickable area is 24×24px.
 - The focus ring goes around the whole component, never around a piece of it.
 - **Focus never falls into the void.** If a button disappears when pressed, focus moves to the title of what replaced it. When a panel closes, focus returns to what opened it.
+- **Nothing with focus hides under what floats.** The scrolling area keeps room for the header and the bottom bar (WCAG 2.4.11).
 - Menus and dialogs move focus inside when they open, and Esc closes them.
 - Buttons that switch on and off use `aria-pressed`.
 - "Reduce motion" turns off animations and transitions.
@@ -149,7 +174,7 @@ Don't propose these again without a new reason. The full story of each one, with
 |---|---|---|
 | Blue for everything interactive | It flattened the hierarchy | D-001 |
 | A "Save notes" button | People wondered where the note had gone. Notes now save themselves and say so | D-002 |
-| `red.300` for error text | It gives 4.47:1, just short of AA | D-003 |
+| `red.300` for error text | It gave 4.47:1 on the surfaces of that time, just short of AA | D-003 |
 | Separate category names for past editions | One vocabulary has to work everywhere | D-004 |
 | "Skip" as a category | Too bland. "Nope" is just as short and has more character | D-005 |
 | "Hard pass" and "Not for me" | Too long for the pill | D-005 |
@@ -160,4 +185,17 @@ Don't propose these again without a new reason. The full story of each one, with
 | Coral as the button colour | Replaced when the buttons were reduced to three types | D-012 |
 | A single-colour scale for the categories | The steps couldn't be told apart | D-013 |
 | Dark category fills with light text | "Nope" got lost on the phone | D-013 |
+| Pure white for text | It glared. The lightest thing on screen is now a warm light grey | D-015 |
+| A cool light grey | It lasted a few hours. The designer wanted a warm tone | D-015 |
+| Blue links | Blue had no place in the new identity, and the underline does the job without it | D-016 |
+| Glass panels and pill shapes | Not the look we were after. They lasted one day in production | D-018 |
+| A single typeface for everything | Data and reading text need different voices | D-018 |
+| Lilac as the button colour | A cold colour next to a warm grey | D-019 |
+| Four levels of the same grey | It looked right and said nothing | D-020 |
+| Colour only on the symbol and the outline | Quieter, but it warns less | D-020 |
+| Lilac for Sacred | It clashes with the warm grey | D-020 |
+| A brighter red, `red.325` | The designer chose the quieter one. It is also the colour of the error border | D-021 |
+| Backgrounds that move with the scroll | It was dizzying and added nothing | D-022 |
+| A cross over a crescent moon | It can be read as a hate symbol | D-023 |
+| Leaving work on trial out of the token test | The trial reached production and 66 values stayed out of date | D-024 |
 <!-- decisions:end -->

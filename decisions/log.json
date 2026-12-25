@@ -8,7 +8,8 @@
     "reason": "When everything calls for attention, nothing does.",
     "rejected": [{ "idea": "Blue for everything interactive", "why": "It flattened the hierarchy" }],
     "tokens": ["semantic.link.default"],
-    "status": "active"
+    "status": "superseded",
+    "supersededBy": "D-016"
   },
   {
     "id": "D-002",
@@ -28,7 +29,7 @@
     "context": "The same red was used for error text and for borders. As text on surface.floating it gave 3.78:1.",
     "decision": "Error text and icons use red.250. Borders keep red.325.",
     "reason": "Text needs 4.5:1 and red.250 gives 5.36:1. Borders only need 3:1, so they keep the stronger red.",
-    "rejected": [{ "idea": "`red.300` for error text", "why": "It gives 4.47:1, just short of AA" }],
+    "rejected": [{ "idea": "`red.300` for error text", "why": "It gave 4.47:1 on the surfaces of that time, just short of AA" }],
     "tokens": ["semantic.feedback.error", "semantic.input.border-error"],
     "status": "active"
   },
@@ -134,7 +135,8 @@
     "reason": "One main action per view. The hover gets lighter because the label is black: the darker one, lilac.550, gave 2.3:1.",
     "rejected": [{ "idea": "Coral as the button colour", "why": "Replaced when the buttons were reduced to three types" }],
     "tokens": ["semantic.button.primary.background", "semantic.button.primary.background-hover", "semantic.accent.default"],
-    "status": "active"
+    "status": "superseded",
+    "supersededBy": "D-019"
   },
   {
     "id": "D-013",
@@ -148,7 +150,8 @@
       { "idea": "Dark category fills with light text", "why": "\"Nope\" got lost on the phone" }
     ],
     "tokens": ["semantic.category.sacred.background", "semantic.category.worth-it.background", "semantic.category.maybe.background", "semantic.category.nope.background"],
-    "status": "active"
+    "status": "superseded",
+    "supersededBy": "D-020"
   },
   {
     "id": "D-014",
@@ -158,6 +161,131 @@
     "decision": "The app has a test that fails when tokens.json and the CSS disagree.",
     "reason": "Agents read one file and people see the other. Nobody notices the difference by looking.",
     "rejected": [],
+    "tokens": [],
+    "status": "active"
+  },
+  {
+    "id": "D-015",
+    "date": "2026-12-24",
+    "title": "The white is not white",
+    "context": "A new identity from scratch. The first version was pure white on black.",
+    "decision": "Text, lines and surfaces come from one new ramp, ash: a warm grey with the same lightness, step by step, as the grey it replaces.",
+    "reason": "Pure white on black glares, and next to it every other grey looks blue.",
+    "rejected": [
+      { "idea": "Pure white for text", "why": "It glared. The lightest thing on screen is now a warm light grey" },
+      { "idea": "A cool light grey", "why": "It lasted a few hours. The designer wanted a warm tone" }
+    ],
+    "tokens": ["mineral.text.default", "semantic.text.default"],
+    "status": "active"
+  },
+  {
+    "id": "D-016",
+    "date": "2026-12-24",
+    "title": "Links are told apart by their underline",
+    "context": "The new identity has almost no colour, and blue was the last one left from the old one.",
+    "decision": "A link is underlined. A red line crosses it on hover and on keyboard focus.",
+    "reason": "An underline still works for someone who can't see the colour.",
+    "rejected": [{ "idea": "Blue links", "why": "Blue had no place in the new identity, and the underline does the job without it" }],
+    "tokens": ["semantic.link.default"],
+    "status": "active",
+    "supersedes": "D-001"
+  },
+  {
+    "id": "D-017",
+    "date": "2026-12-24",
+    "title": "Smoked glass over live images",
+    "context": "The first version of the new identity: translucent panels, pill shapes and one light typeface.",
+    "decision": "Glass for whatever floats over an image.",
+    "reason": "It let the images breathe behind the interface.",
+    "rejected": [],
+    "tokens": [],
+    "status": "superseded",
+    "supersededBy": "D-018"
+  },
+  {
+    "id": "D-018",
+    "date": "2026-12-25",
+    "title": "The interface is a printed technical sheet",
+    "context": "Glass wasn't the look we were after. A reference sheet with heavy type, hairlines and registration marks was.",
+    "decision": "Square corners, hairlines, paper grain, heavy wide headlines and monospaced data. No glass, no shadows, no rounded corners.",
+    "reason": "It has the weight of the music, and a line separates two surfaces more clearly than a blur.",
+    "rejected": [
+      { "idea": "Glass panels and pill shapes", "why": "Not the look we were after. They lasted one day in production" },
+      { "idea": "A single typeface for everything", "why": "Data and reading text need different voices" }
+    ],
+    "tokens": ["mineral.font.family", "mineral.font.mono", "radius.card", "shadow.panel"],
+    "status": "active",
+    "supersedes": "D-017"
+  },
+  {
+    "id": "D-019",
+    "date": "2026-12-25",
+    "title": "Three types of button, and the main one turns red",
+    "context": "The buttons were lilac, which didn't belong to the new identity.",
+    "decision": "Still three types: solid light, outline and neither. On hover the primary takes the print red.",
+    "reason": "One main action per view, and it is the only large light thing on the screen. The label stays dark: 11.4:1 at rest and 5.2:1 on hover.",
+    "rejected": [{ "idea": "Lilac as the button colour", "why": "A cold colour next to a warm grey" }],
+    "tokens": ["semantic.button.primary.background", "semantic.button.primary.background-hover"],
+    "status": "active",
+    "supersedes": "D-012"
+  },
+  {
+    "id": "D-020",
+    "date": "2026-12-25",
+    "title": "Categories as four printing inks",
+    "context": "With the new identity the categories became four levels of grey, and they stopped giving feedback.",
+    "decision": "Gold for Sacred, sage for Worth it, grey for Maybe and rust for Nope. Attendance uses the same sage and rust.",
+    "reason": "People need to see the answer at a glance in a table of fifty rows. Maybe has no colour because it isn't an answer yet.",
+    "rejected": [
+      { "idea": "Four levels of the same grey", "why": "It looked right and said nothing" },
+      { "idea": "Colour only on the symbol and the outline", "why": "Quieter, but it warns less" },
+      { "idea": "Lilac for Sacred", "why": "It clashes with the warm grey" }
+    ],
+    "tokens": ["semantic.category.sacred.background", "semantic.category.worth-it.background", "semantic.category.maybe.background", "semantic.category.nope.background", "semantic.tag.positive", "semantic.tag.negative"],
+    "status": "active",
+    "supersedes": "D-013"
+  },
+  {
+    "id": "D-021",
+    "date": "2026-12-25",
+    "title": "One red, for marks only",
+    "context": "The reference sheet used red everywhere: type, lines, pictures.",
+    "decision": "coral.325 marks lines, frames, the current section and the answer to the pointer. Never text to be read.",
+    "reason": "If red is everywhere it stops marking. It also has to stay apart from the error colour, which is lighter and always comes with an icon and a sentence.",
+    "rejected": [{ "idea": "A brighter red, `red.325`", "why": "The designer chose the quieter one. It is also the colour of the error border" }],
+    "tokens": ["mineral.red", "semantic.feedback.error"],
+    "status": "active"
+  },
+  {
+    "id": "D-022",
+    "date": "2026-12-25",
+    "title": "Nothing moves with the scroll",
+    "context": "The backgrounds and the big years moved with the scroll and with the pointer.",
+    "decision": "They stay still. The pointer only lights up the dots it passes over. Every screen with a live image has a pause button on it.",
+    "reason": "The movement was dizzying, and it added nothing.",
+    "rejected": [{ "idea": "Backgrounds that move with the scroll", "why": "It was dizzying and added nothing" }],
+    "tokens": ["mineral.motion.ease"],
+    "status": "active"
+  },
+  {
+    "id": "D-023",
+    "date": "2026-12-25",
+    "title": "Dark symbols, checked for what they mean",
+    "context": "Each screen has a symbol: crosses, a moon, thorns, an eye. A first drawing put a cross over a crescent moon.",
+    "decision": "The moon carries a needle, not a cross. No runes and no black suns.",
+    "reason": "In heavy music these signs are easy to confuse with hate symbols. A cross over a crescent can be read as anti-Muslim.",
+    "rejected": [{ "idea": "A cross over a crescent moon", "why": "It can be read as a hate symbol" }],
+    "tokens": [],
+    "status": "active"
+  },
+  {
+    "id": "D-024",
+    "date": "2026-12-25",
+    "title": "The token test has no exceptions",
+    "context": "While the new identity was on trial it redefined 66 tokens in its own file, and the test skipped that file. It went to production and tokens.json still described the old design.",
+    "decision": "The test reads every CSS file and fails if a variable is defined twice.",
+    "reason": "An exception made for a trial outlives the trial.",
+    "rejected": [{ "idea": "Leaving work on trial out of the token test", "why": "The trial reached production and 66 values stayed out of date" }],
     "tokens": [],
     "status": "active"
   }
