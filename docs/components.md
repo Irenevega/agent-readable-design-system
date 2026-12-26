@@ -210,7 +210,7 @@ Every entry answers the same questions: what it is for, its variants and states,
 
 **Behaviour.** While the answer is loading neither is marked: for a moment it used to show a "no" that wasn't true.
 
-**Accessibility.** `radiogroup`.
+**Accessibility.** `radiogroup`, with one tab stop. The arrows move between the two.
 
 ## Related bands
 

@@ -35,7 +35,7 @@
       "app/src/components/archive/AttendedToggle.tsx"
     ],
     "css": "",
-    "seen": "cc5e6a257941803b"
+    "seen": "3c4fcefc9aebf093"
   },
   "Checkbox and CategoryGlyph": {
     "files": [
@@ -92,7 +92,7 @@
       "app/src/components/SidePanel.tsx"
     ],
     "css": "",
-    "seen": "2b9532c85d183f50"
+    "seen": "139b9d010ae687bb"
   },
   "Dialog": {
     "files": [
@@ -106,7 +106,7 @@
       "app/src/components/lineup/LineupTable.tsx"
     ],
     "css": "\\.mn-row",
-    "seen": "4c157eb9536f1af4"
+    "seen": "7b4e863a5d6831e6"
   },
   "EditionCard": {
     "files": [
@@ -155,6 +155,6 @@
       "app/src/components/lineup/BandPanel.tsx"
     ],
     "css": "",
-    "seen": "2e5204e9c1c2b994"
+    "seen": "86305283c3e0ddf4"
   }
 }

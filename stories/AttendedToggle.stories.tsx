@@ -24,7 +24,9 @@ export const Going: Story = {
     await userEvent.click(canvas.getByRole('radio', { name: 'Not going' }))
     await expect(canvas.getByRole('radio', { name: 'Not going' })).toBeChecked()
     await expect(canvas.getByRole('radio', { name: 'Going' })).not.toBeChecked()
-    await userEvent.click(canvas.getByRole('radio', { name: 'Going' }))
+    await userEvent.keyboard('{ArrowLeft}')
+    await expect(canvas.getByRole('radio', { name: 'Going' })).toBeChecked()
+    await expect(canvas.getByRole('radio', { name: 'Going' })).toHaveFocus()
   },
 }
 
