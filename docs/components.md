@@ -1,6 +1,6 @@
 # Component catalogue
 
-Button, text field, alert, tag and attended toggle can also be seen working: `npm run storybook`.
+Every component here can also be seen working, with all its states: `npm run storybook`. The only exception is account deletion, which is a process and not a piece.
 
 What already exists. Look here before building anything new.
 
@@ -83,18 +83,29 @@ Every entry answers the same questions: what it is for, its variants and states,
 
 **Accessibility.** The button names its band: "Category for Neurosis: Select". `listbox` with `option`. Opening moves focus to the current option. Arrows move through the list and wrap around, Home and End go to the ends, Esc and Tab close, and focus returns to the button.
 
-## Chips and tags
+## Filter chip
 
-They look alike and do different jobs.
+**Use it for** adding or removing a table filter.
 
-| Type | Use | Interactive |
-|---|---|---|
-| Filter chip | Adds or removes a table filter | Yes |
-| Attendance tag | "Attended" (`tag.positive`) and "Going" (`tag.neutral`). Only when the answer is yes: with 27 editions, marking every "no" would weigh too much | No |
-| Current edition tag | A band that plays this year, seen from anywhere else. Solid light (`tag.neutral`) | No |
-| Data tag | Genre, day, country. Thin outline, monospaced | No |
+**Anatomy.** 40px high. An outline when it is off, solid light when it is on, with a cross that takes it off.
 
-**Sizes.** Tags 22px high, filter chips 40px.
+**Rule.** It looks like a tag and does a different job: a tag is never interactive.
+
+**Content.** One or two words.
+
+**Accessibility.** Each cross names its filter: "Remove Friday 16 filter".
+
+## Tag
+
+**Use it for** a small fact: genre, day, country, or whether you were there.
+
+| Tone | Use |
+|---|---|
+| Data | Genre, day, country. Thin outline, monospaced |
+| Solid (`tag.neutral`) | "Going", or a band that plays this year seen from anywhere else |
+| Positive (`tag.positive`) | "Attended". Only when the answer is yes: with 27 editions, marking every "no" would weigh too much |
+
+**Rule.** 22px high and never interactive.
 
 **Content.** One or two words.
 
@@ -110,7 +121,7 @@ They look alike and do different jobs.
 
 **Rule.** Two initials at most. Guests get "XX". Only registered users can upload a photo.
 
-**Accessibility.** In the header it is a button, and its accessible name includes the visible one.
+**Accessibility.** In the header it is a button, and its accessible name includes the visible one: "Ada Vale, AV, my account".
 
 ## Band search
 
@@ -228,3 +239,20 @@ They look alike and do different jobs.
 - It offers a download of the user's data first.
 - The button works only after typing DELETE.
 - There are 30 days to change your mind. During that time a banner stays at the top with no close button, because a grace period you have to go looking for isn't one.
+
+## Symbol
+
+**Use it for** giving a screen its own sign, next to the headline.
+
+**Rules**
+- One per screen, large. Never in a row, never as a bullet or an icon.
+- It takes the colour of the text, never red.
+- Before drawing a new one, check that it can't be read as a sign used by the far right.
+
+## Figure
+
+**Use it for** the corner of a screen header.
+
+**Rules**
+- One per screen, and a different one on each: the globe on all of them was a mistake.
+- Always red, solid and decorative.

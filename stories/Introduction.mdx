@@ -4,10 +4,10 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # The Planner design system
 
-Five components of The Planner, built only with the tokens of this repository.
+The components of The Planner, built only with the tokens of this repository. Every one has its states, what to use it for and what not to do with it. The bands and posters are invented.
 
 The [catalogue](https://github.com/Irenevega/agent-readable-design-system/blob/main/docs/components.md) says when to use each one and why. Here you can see them working.
 
 - **Every story is a test.** It has to render, play its steps and pass the accessibility rules.
 - **The styles come from the tokens.** `components/tokens.css` is written by a script, and the check fails if somebody edits it by hand.
-- **An agent can read this too.** With Storybook running, its MCP server at `/mcp` lists the components, their props and their examples.
+- **An agent reads the same.** With Storybook running, its MCP server at `/mcp` hands over each component with its rules, props, states and examples. A check makes sure those rules open with the same words as the catalogue.

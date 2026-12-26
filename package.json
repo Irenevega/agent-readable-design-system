@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "npm run tokens && npm run css && npm run decisions && npm test",
+    "check": "npm run tokens && npm run css && npm run catalogue && npm run decisions && npm test",
     "tokens": "node scripts/check-tokens.js",
     "impact": "node scripts/token-impact.js",
     "audit": "node scripts/audit-code.js",
@@ -21,11 +21,13 @@
     "css:write": "node scripts/build-css.js",
     "drift": "node scripts/check-drift.js",
     "test:stories": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "catalogue": "node scripts/check-catalogue.js"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/chivo-mono": "^5.3.1",
+    "flag-icons": "^7.10.0",
     "lucide-react": "^1.43.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

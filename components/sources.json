@@ -6,11 +6,17 @@
   },
   "TextField": {
     "files": [
-      "app/src/components/FieldLabel.tsx",
-      "app/src/components/FormError.tsx"
+      "app/src/components/FieldLabel.tsx"
     ],
     "css": "\\.input-field",
-    "seen": "53622bd507403346"
+    "seen": "b8c79f0421900255"
+  },
+  "FormError": {
+    "files": [
+      "app/src/components/FormError.tsx"
+    ],
+    "css": "",
+    "seen": "d63a6f4a90fbb0d1"
   },
   "Alert": {
     "files": [
@@ -30,5 +36,125 @@
     ],
     "css": "",
     "seen": "cc5e6a257941803b"
+  },
+  "Checkbox and CategoryGlyph": {
+    "files": [
+      "app/src/components/ds/glyphs.tsx"
+    ],
+    "css": "",
+    "seen": "dbc4856dc2448b39"
+  },
+  "FilterChip": {
+    "files": [
+      "app/src/components/lineup/LineupFilters.tsx"
+    ],
+    "css": "",
+    "seen": "88f43e9fdd07cb31"
+  },
+  "Flag": {
+    "files": [
+      "app/src/components/Flag.tsx"
+    ],
+    "css": "",
+    "seen": "2a7fcb1dc15366e2"
+  },
+  "Avatar": {
+    "files": [
+      "app/src/lib/avatarInitials.ts"
+    ],
+    "css": "",
+    "seen": "f9bc0f07504bcdc3"
+  },
+  "PauseButton": {
+    "files": [
+      "app/src/components/mineral/MotionToggle.tsx",
+      "app/src/lib/motionPause.ts"
+    ],
+    "css": "",
+    "seen": "178466824af93896"
+  },
+  "RotatingLoader": {
+    "files": [
+      "app/src/components/RotatingLoader.tsx"
+    ],
+    "css": "",
+    "seen": "299181c795e91c29"
+  },
+  "CategoryDropdown": {
+    "files": [
+      "app/src/components/lineup/CategoryDropdown.tsx"
+    ],
+    "css": "",
+    "seen": "6c5ac975dde46ea9"
+  },
+  "SidePanel": {
+    "files": [
+      "app/src/components/SidePanel.tsx"
+    ],
+    "css": "",
+    "seen": "2b9532c85d183f50"
+  },
+  "Dialog": {
+    "files": [
+      "app/src/components/Dialog.tsx"
+    ],
+    "css": "",
+    "seen": "b18e8b2843fe6307"
+  },
+  "DataTable": {
+    "files": [
+      "app/src/components/lineup/LineupTable.tsx"
+    ],
+    "css": "\\.mn-row",
+    "seen": "4c157eb9536f1af4"
+  },
+  "EditionCard": {
+    "files": [
+      "app/src/components/archive/EditionCard.tsx"
+    ],
+    "css": "",
+    "seen": "7fbd783289b8c714"
+  },
+  "ScreenHeader": {
+    "files": [
+      "app/src/components/mineral/PageHero.tsx"
+    ],
+    "css": "\\.mn-(fit|display|frame|checker)",
+    "seen": "85a6ded4fb59df9e"
+  },
+  "Marks": {
+    "files": [
+      "app/src/components/mineral/marks.tsx"
+    ],
+    "css": "\\.mn-echo",
+    "seen": "88ef6f271cac14d9"
+  },
+  "Symbol": {
+    "files": [
+      "app/src/components/mineral/omens.tsx"
+    ],
+    "css": "",
+    "seen": "6573149bd1392c99"
+  },
+  "Figure": {
+    "files": [
+      "app/src/components/mineral/figures.tsx"
+    ],
+    "css": "",
+    "seen": "6449a31d291905d0"
+  },
+  "BandSearch": {
+    "files": [
+      "app/src/components/GlobalSearch.tsx"
+    ],
+    "css": "",
+    "seen": "fe533cc74784bdd1"
+  },
+  "RelatedBands": {
+    "files": [
+      "app/src/components/lineup/BandPanel.tsx"
+    ],
+    "css": "",
+    "seen": "2e5204e9c1c2b994"
   }
 }

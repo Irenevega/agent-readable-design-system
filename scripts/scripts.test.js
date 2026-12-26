@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { createAudit } from "./audit-code.js";
 import { checkTokens } from "./check-tokens.js";
 import { checkLog } from "./decisions.js";
+import { checkCatalogue } from "./check-catalogue.js";
 import { rulesFor } from "./check-drift.js";
 import { contrast, loadTokens, over, root } from "./lib/tokens.js";
 import { impact } from "./token-impact.js";
@@ -64,4 +65,13 @@ test("the log catches a replacement that only one side knows about", () => {
 test("the drift check only reads the rules of its component", () => {
   const css = "/* .btn- */ .btn-a { color: red; } .other { color: blue; } @media (hover: hover) { .btn-a:hover { color: green; } .x { top: 0; } }";
   assert.deepEqual(rulesFor(css, /\.btn-/), [".btn-a { color: red; }", ".btn-a:hover { color: green; }"]);
+});
+
+test("the catalogue and the components have to say the same", () => {
+  const story = "title: 'Components/Badge',\n  component: Badge,";
+  const entry = "## Badge\n\n**Use it for** a number. Two digits.\n";
+  assert.deepEqual(checkCatalogue(entry, [story], () => "/**\n * Use it for a number.\n */"), []);
+  assert.match(checkCatalogue(entry, [story], () => "/** Use it for a word. */")[0], /doesn't open with/);
+  assert.match(checkCatalogue(entry, [], () => "")[0], /no story/);
+  assert.match(checkCatalogue("", [story], () => "")[0], /isn't in the catalogue/);
 });

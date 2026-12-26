@@ -7,7 +7,12 @@ export interface AlertProps {
   children?: ReactNode
 }
 
-/** Information that stays on the page. It is not a notification that disappears. */
+/**
+ * Use it for information that stays on the page. It is not a notification that disappears.
+ *
+ * - The title names the fact.
+ * - For something that failed, use `FormError`.
+ */
 export function Alert({ title, children }: AlertProps) {
   return (
     <div className="alert" role="note">

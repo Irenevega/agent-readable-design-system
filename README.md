@@ -24,7 +24,7 @@ So I stopped documenting only what things look like and started writing down thr
 | [`docs/design.md`](docs/design.md) | Design decisions, each with its reason |
 | [`decisions/log.json`](decisions/log.json) | The same decisions over time: date, context, what was rejected and what replaced what |
 | [`docs/components.md`](docs/components.md) | Component catalogue: when to use each one, states, content and accessibility |
-| [`components/`](components) and [`stories/`](stories) | Five of those components, working, in Storybook |
+| [`components/`](components) and [`stories/`](stories) | Those components, working, in Storybook, with every state |
 | [`docs/guardrails.md`](docs/guardrails.md) | What the agent never does without asking, and how it has to ask |
 | [`docs/definition-of-done.md`](docs/definition-of-done.md) | What has to be true before a component counts as done |
 | [`CLAUDE.md`](CLAUDE.md) | Example instructions: who decides what, and what the agent must not do |
@@ -69,9 +69,9 @@ npm run storybook
 npm run test:stories
 ```
 
-Button, text field, alert, tag and attended toggle, with every state and what each one is for. Each story is also a test: it has to render, play its steps and pass the accessibility rules in a real browser. The tests use the Chrome you already have.
+Every component in the catalogue, with its states and what each one is for. The bands and posters are invented. Each story is also a test: it has to render, play its steps and pass the accessibility rules in a real browser. The tests use the Chrome you already have.
 
-An agent can use it too. While Storybook is running, its MCP server at `http://localhost:6006/mcp` lists the components, their props and their examples, and runs the tests.
+An agent can use it too. While Storybook is running, its MCP server at `http://localhost:6006/mcp` hands over each component with its rules, props, states and examples, and runs the tests. Those rules sit next to the code, so `npm run check` makes sure they open with the same words as the catalogue.
 
 ## What I learned
 
@@ -89,9 +89,9 @@ The tokens, the decisions and the catalogue are The Planner's. The guardrails, t
 
 ## What isn't here
 
-The app's code is private. Five components have been rewritten here, with the same tokens, states and behaviour. The other names in the catalogue are the real ones, but their files are not in this repository.
+The app's code is private. Its components have been rewritten here, with the same tokens, states and behaviour, but not its screens, its data or the live images of its headers, which are drawn with WebGL.
 
-Those five are a second copy, and I already know what happens to second copies. `npm run drift` compares them with the app and names the ones that have changed since. It only runs on my machine, where both are.
+They are a second copy, and I already know what happens to second copies. `npm run drift` compares them with the app and names the ones that have changed since. It only runs on my machine, where both are.
 
 ## Using it for your own project
 
