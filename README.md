@@ -2,6 +2,8 @@
 
 The design system of The Planner, a web app for festival-goers, written so that a coding agent can follow it.
 
+**[See the components](https://irenevega.github.io/agent-readable-design-system/)**
+
 I'm a designer, not a developer. I decide how the product works and looks, and Claude Code writes the code. This repository is the part that makes that possible: the tokens, the decisions, the component catalogue, the working rules, some of the reviewers and the scripts that check it all.
 
 ## Why
@@ -61,7 +63,9 @@ The first one checks the tokens, their contrast and the decision log. The second
 
 [`form-error.after.tsx`](examples/form-error.after.tsx) is the same component once the documents have been read.
 
-### See the components
+### Work with the components
+
+They are [published here](https://irenevega.github.io/agent-readable-design-system/). To run them on your machine:
 
 ```bash
 npm install
@@ -72,6 +76,8 @@ npm run test:stories
 Every component in the catalogue, with its states and what each one is for. The bands and posters are invented. Each story is also a test: it has to render, play its steps and pass the accessibility rules in a real browser. The tests use the Chrome you already have.
 
 An agent can use it too. While Storybook is running, its MCP server at `http://localhost:6006/mcp` hands over each component with its rules, props, states and examples, and runs the tests. Those rules sit next to the code, so `npm run check` makes sure they open with the same words as the catalogue.
+
+Every change runs all of this on GitHub, and the published version only updates if everything passes.
 
 ## What I learned
 

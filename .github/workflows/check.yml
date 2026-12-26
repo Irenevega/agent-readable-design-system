@@ -1,0 +1,53 @@
+name: Check
+
+# Every change goes through the same checks as on my machine. Storybook is only
+# published from main, and only if all of them pass.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tokens, catalogue and decisions
+        run: npm run check
+      - run: npm ci
+      - run: npm run typecheck
+      - name: No values outside the system
+        run: npm run audit -- components stories
+      - name: Stories, with their accessibility rules
+        run: npm run test:stories
+      - run: npm run build-storybook -- --quiet
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: storybook-static
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
