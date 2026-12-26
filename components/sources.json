@@ -106,7 +106,7 @@
       "app/src/components/lineup/LineupTable.tsx"
     ],
     "css": "\\.mn-row",
-    "seen": "7b4e863a5d6831e6"
+    "seen": "3f778b9e6d51917e"
   },
   "EditionCard": {
     "files": [
@@ -120,7 +120,7 @@
       "app/src/components/mineral/PageHero.tsx"
     ],
     "css": "\\.mn-(fit|display|frame|checker)",
-    "seen": "85a6ded4fb59df9e"
+    "seen": "2739ece366f3ac07"
   },
   "Marks": {
     "files": [

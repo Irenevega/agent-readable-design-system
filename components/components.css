@@ -299,8 +299,11 @@ button.avatar:hover { background: var(--surface-hover); }
 /* It shrinks until its longest word fits: a capital takes about 0.82em. */
 .screen-header h1 { min-width: 0; margin: 0; font-size: min(var(--fit, 56px), calc((100cqi - var(--beside, 0px)) / (var(--longest) * 0.82))); font-weight: 750; font-stretch: 112%; line-height: 0.86; letter-spacing: -0.05em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
 .screen-header-marks { display: flex; align-items: center; gap: 16px; }
-.frame { position: relative; height: 168px; border: 1px solid var(--accent); overflow: hidden; }
-.frame > .pause { position: absolute; top: 0; right: 0; }
+/* The page the image is painted on: it goes between this background and the content. */
+.screen { position: relative; isolation: isolate; background: var(--page-bg); }
+/* Faint, because it is read over, and gone before the end of the window. */
+.backdrop { position: absolute; inset: 0 0 auto; z-index: -1; height: min(100svh, 100%); overflow: hidden; opacity: 0.5; pointer-events: none; mask-image: linear-gradient(currentColor 45%, transparent 95%); }
+.backdrop.is-alone { opacity: 0.65; }
 .screen-header-aside { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 .screen-header-corner { display: none; }
 @media (min-width: 768px) {
@@ -308,7 +311,6 @@ button.avatar:hover { background: var(--surface-hover); }
   .screen-header h1 { --fit: 88px; --beside: 152px; }
   .screen-header-title > svg { display: block; }
   .screen-header-marks > .symbol { display: none; }
-  .frame { height: 216px; }
 }
 @media (min-width: 1024px) {
   .screen-header { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; padding: 32px 40px; }

@@ -1,5 +1,5 @@
 /* Only for the examples. */
-.dots { height: 100%; background: radial-gradient(circle, var(--text-default) 1px, transparent 2px) 0 0 / 8px 8px; mask-image: radial-gradient(60% 120% at 40% 50%, currentColor, transparent); }
+.dots { height: 100%; background: radial-gradient(circle, var(--text-default) 1px, transparent 2px) 0 0 / 8px 8px; mask-image: radial-gradient(50% 60% at 55% 55%, currentColor, transparent); }
 @media (prefers-reduced-motion: no-preference) { .dots { animation: drift 8s linear infinite; } }
 .dots.is-paused { animation-play-state: paused; }
 @keyframes drift { to { background-position: 40px 24px; } }

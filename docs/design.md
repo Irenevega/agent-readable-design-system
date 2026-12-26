@@ -116,7 +116,7 @@ Both fonts are open source (SIL OFL) and served by the app itself, so no third p
 ## Layout
 
 - The page is fluid up to 1920px. Tables and grids use the space.
-- **Screen header:** headline, symbol and framed image on the left, a column of data on the right. Below 1024px the column goes underneath.
+- **Screen header:** headline, symbol and marks on the left, a column of data on the right. The image goes behind everything, from edge to edge. Below 1024px the column goes underneath.
 - **Below 768px,** tables become cards and navigation moves to the bottom. A table that scrolls sideways hid the one thing people came to do, which is sort bands.
 - **From 768px to 1279px,** tables drop the secondary columns.
 - **From 1280px,** tables show every column.
@@ -198,4 +198,6 @@ Don't propose these again without a new reason. The full story of each one, with
 | Backgrounds that move with the scroll | It was dizzying and added nothing | D-022 |
 | A cross over a crescent moon | It can be read as a hate symbol | D-023 |
 | Leaving work on trial out of the token test | The trial reached production and 66 values stayed out of date | D-024 |
+| The image in a framed window | It looked like a video placed there and it delayed what people came to do | D-025 |
+| No image outside the personal history | The designer preferred it as a background | D-025 |
 <!-- decisions:end -->

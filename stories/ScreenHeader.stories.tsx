@@ -13,6 +13,7 @@ const meta = {
   title: 'Components/Screen header',
   component: ScreenHeader,
   parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <div className="screen" style={{ minHeight: 600 }}><Story /></div>],
   args: { title: 'The Archive', kicker: 'Every edition', symbol: 'moon', figure: 'ziggurat', image: <Dots /> },
 } satisfies Meta<typeof ScreenHeader>
 export default meta
@@ -29,6 +30,18 @@ export const WithFacts: Story = {
     symbol: 'crosses',
     figure: 'ring',
     aside: <div style={{ display: 'grid', gap: 12 }}><Leader>April 15-18</Leader><Leader>Main hall</Leader></div>,
+  },
+}
+
+/** Nothing below it: the image can be stronger. */
+export const Alone: Story = {
+  args: {
+    title: 'Nothing here.',
+    kicker: undefined,
+    symbol: 'eye',
+    figure: 'ring',
+    alone: true,
+    aside: <p style={{ margin: 0, fontSize: 22, lineHeight: 1.3 }}>This page doesn’t exist, or never did.</p>,
   },
 }
 

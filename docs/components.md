@@ -10,10 +10,12 @@ Every entry answers the same questions: what it is for, its variants and states,
 
 **Use it for** the top of every screen.
 
-**Anatomy.** Small label, headline, dark symbol, a line of marks, the live image inside a red frame with its pause button, and a column of data.
+**Anatomy.** Small label, headline, dark symbol, a line of marks that ends in the pause button, and a column of data. The live image goes behind everything, from edge to edge and as tall as the window, and fades out at the bottom.
 
 **Rules**
 - The headline shrinks to fit its longest word.
+- The image is faint (50%), or a little stronger (65%) when the screen has nothing below the header.
+- Whatever is read on top of it uses `text.default`, never `text.soft`: over a lit dot the grey dropped to 1.4:1.
 - One symbol per screen. A row of small ones was tried as decoration and removed.
 - Marks and symbols are hidden from screen readers.
 

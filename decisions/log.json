@@ -288,5 +288,19 @@
     "rejected": [{ "idea": "Leaving work on trial out of the token test", "why": "The trial reached production and 66 values stayed out of date" }],
     "tokens": [],
     "status": "active"
+  },
+  {
+    "id": "D-025",
+    "date": "2026-12-26",
+    "title": "The live image goes behind the content",
+    "context": "Every screen header had its moving image inside a window with a red frame. In the personal history it filled the screen.",
+    "decision": "On every screen the image goes behind the content, from edge to edge and as tall as the window. It is faint and fades out at the bottom. What is read on top of it uses the default text colour, not the soft one.",
+    "reason": "In a frame it looked like a video somebody had placed there, and it pushed the table down. Now the first band can be seen without scrolling.",
+    "rejected": [
+      { "idea": "The image in a framed window", "why": "It looked like a video placed there and it delayed what people came to do" },
+      { "idea": "No image outside the personal history", "why": "The designer preferred it as a background" }
+    ],
+    "tokens": ["semantic.text.default", "semantic.surface.page"],
+    "status": "active"
   }
 ]
