@@ -1,0 +1,13 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# The Planner design system
+
+Five components of The Planner, built only with the tokens of this repository.
+
+The [catalogue](https://github.com/Irenevega/agent-readable-design-system/blob/main/docs/components.md) says when to use each one and why. Here you can see them working.
+
+- **Every story is a test.** It has to render, play its steps and pass the accessibility rules.
+- **The styles come from the tokens.** `components/tokens.css` is written by a script, and the check fails if somebody edits it by hand.
+- **An agent can read this too.** With Storybook running, its MCP server at `/mcp` lists the components, their props and their examples.

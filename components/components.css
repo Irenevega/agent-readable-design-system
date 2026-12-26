@@ -1,0 +1,154 @@
+/* Only semantic tokens here: `npm run audit -- components` fails otherwise. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface-flat);
+  color: var(--text-default);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Button ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  font: 500 16px/24px var(--mn-font-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--mn-time-base) var(--mn-ease), background-size var(--mn-time-base) var(--mn-ease), background-color var(--mn-time-fast) ease;
+}
+.btn.is-small { height: 40px; padding: 0 16px; font-size: 14px; }
+.btn.is-full { width: 100%; }
+.btn:active:not(:disabled) { transform: translateY(2px); transition-duration: 120ms; }
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.btn:disabled { cursor: not-allowed; }
+
+.btn-primary { background-color: var(--btn-primary-bg); color: var(--btn-primary-text); }
+.btn-primary:hover:not(:disabled) { background-color: var(--btn-primary-bg-hover); }
+.btn-primary:active:not(:disabled) { background-color: var(--btn-primary-bg-active); }
+.btn-primary:disabled { background-color: var(--btn-primary-bg-disabled); color: var(--btn-primary-text-disabled); }
+
+/* Fills up from the left and leaves by the right. */
+.btn-secondary {
+  background: linear-gradient(var(--btn-secondary-bg-hover), var(--btn-secondary-bg-hover)) 100% 0 / 0 100% no-repeat;
+  border-color: var(--btn-secondary-border);
+  color: var(--btn-secondary-text);
+}
+.btn-secondary:active:not(:disabled) { background-position: 0 0; background-size: 100% 100%; }
+@media (hover: hover) {
+  .btn-secondary:hover:not(:disabled) { background-position: 0 0; background-size: 100% 100%; }
+}
+.btn-secondary:disabled { color: var(--btn-secondary-text-disabled); border-color: var(--btn-secondary-border-disabled); }
+
+.btn-tertiary { background-color: transparent; color: var(--text-default); }
+.btn-tertiary:hover:not(:disabled), .btn-tertiary:active:not(:disabled) { background-color: var(--surface-hover); }
+.btn-tertiary:disabled { color: var(--text-disabled); }
+
+/* ── Text field ── */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field-label { color: var(--text-soft); font-size: 14px; line-height: 20px; }
+.input-field {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background-color: var(--input-bg);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.input-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--input-text);
+  font: 400 16px/24px var(--font-sans);
+}
+.input-field input::placeholder { color: var(--input-placeholder); opacity: 1; }
+.input-field:hover { border-color: var(--input-border-hover); }
+.input-field:active { background-color: var(--input-bg-pressed); border-color: var(--input-border-pressed); }
+.input-field:focus-within { background-color: var(--input-bg-active); border-color: var(--input-border-active); border-width: 1.5px; }
+.input-field.is-error { border-color: var(--input-border-error); }
+.input-field.is-success { border-color: var(--input-border-success); }
+.input-field.is-disabled { pointer-events: none; }
+.input-field.is-disabled input { color: var(--input-text-disabled); }
+/* Data, not a control: it doesn't react, but the keyboard can still reach it. */
+.input-field.is-readonly, .input-field.is-readonly:is(:hover, :active, :focus-within) {
+  border: 1px solid transparent;
+  background-color: var(--input-bg);
+}
+.input-field.is-readonly:has(input:focus-visible) { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+
+.form-message { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; line-height: 22px; }
+.form-message.is-error { color: var(--error); }
+.form-message svg { flex: none; }
+
+/* ── Alert ── */
+.alert { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; border: 1px solid var(--border-soft); }
+.alert.is-inline { align-items: center; }
+.alert > svg { flex: none; color: var(--info); }
+.alert-body { flex: 1; min-width: 0; }
+.alert p { margin: 0; color: var(--text-soft); font-size: 14px; line-height: 20px; }
+.alert p.alert-title { color: var(--text-default); font-weight: var(--font-weight-semibold); }
+.alert-title + p { margin-top: 4px; }
+.alert-action, .alert-close { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.alert-action { padding: 0; font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 4px; }
+.alert-close { display: flex; flex: none; padding: 4px; color: var(--text-soft); }
+.alert-action:focus-visible, .alert-close:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+
+/* ── Tag ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border-soft);
+  color: var(--text-default);
+  font: 400 11px/1 var(--mn-font-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag.is-solid { border-color: transparent; background: var(--core-bg-inverse); color: var(--text-inverse); }
+.tag.is-positive { border-color: transparent; background: var(--tag-positive); color: var(--text-on-bright); }
+
+/* ── Attended toggle ── */
+.attended {
+  display: flex;
+  height: 48px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-raised);
+}
+.attended button {
+  flex: 1;
+  padding: 0 20px;
+  border: 0;
+  background: transparent;
+  color: var(--text-default);
+  font: 400 13px/18px var(--mn-font-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.attended button:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; z-index: 1; }
+.attended .is-yes[aria-checked="true"] { background: var(--tag-positive); color: var(--text-on-bright); }
+.attended .is-no[aria-checked="true"] { background: var(--tag-negative); color: var(--tag-negative-text); }
+/* Still to come: no colour. The negative margin lays the border over the box's own. */
+.attended.is-upcoming button { color: var(--text-soft); }
+.attended.is-upcoming .is-yes[aria-checked="true"] { background: var(--core-bg-inverse); color: var(--text-inverse); }
+.attended.is-upcoming .is-no[aria-checked="true"] { margin: -1px; border: 1px solid var(--core-bg-inverse); background: var(--surface-flat); color: var(--text-default); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

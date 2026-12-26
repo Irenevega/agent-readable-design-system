@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { createAudit } from "./audit-code.js";
 import { checkTokens } from "./check-tokens.js";
 import { checkLog } from "./decisions.js";
+import { rulesFor } from "./check-drift.js";
 import { contrast, loadTokens, over, root } from "./lib/tokens.js";
 import { impact } from "./token-impact.js";
 
@@ -58,4 +59,9 @@ test("the log catches a replacement that only one side knows about", () => {
     { ...base, id: "D-002", status: "active" },
   ];
   assert.equal(checkLog(log, tokens).length, 1);
+});
+
+test("the drift check only reads the rules of its component", () => {
+  const css = "/* .btn- */ .btn-a { color: red; } .other { color: blue; } @media (hover: hover) { .btn-a:hover { color: green; } .x { top: 0; } }";
+  assert.deepEqual(rulesFor(css, /\.btn-/), [".btn-a { color: red; }", ".btn-a:hover { color: green; }"]);
 });

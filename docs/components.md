@@ -1,5 +1,7 @@
 # Component catalogue
 
+Button, text field, alert, tag and attended toggle can also be seen working: `npm run storybook`.
+
 What already exists. Look here before building anything new.
 
 Every entry answers the same questions: what it is for, its variants and states, how it behaves, how to write its content and what makes it accessible. The decisions behind them are in [`design.md`](design.md).

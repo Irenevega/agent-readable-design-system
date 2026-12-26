@@ -24,6 +24,7 @@ So I stopped documenting only what things look like and started writing down thr
 | [`docs/design.md`](docs/design.md) | Design decisions, each with its reason |
 | [`decisions/log.json`](decisions/log.json) | The same decisions over time: date, context, what was rejected and what replaced what |
 | [`docs/components.md`](docs/components.md) | Component catalogue: when to use each one, states, content and accessibility |
+| [`components/`](components) and [`stories/`](stories) | Five of those components, working, in Storybook |
 | [`docs/guardrails.md`](docs/guardrails.md) | What the agent never does without asking, and how it has to ask |
 | [`docs/definition-of-done.md`](docs/definition-of-done.md) | What has to be true before a component counts as done |
 | [`CLAUDE.md`](CLAUDE.md) | Example instructions: who decides what, and what the agent must not do |
@@ -43,7 +44,7 @@ So I stopped documenting only what things look like and started writing down thr
 
 ## Try it
 
-You need Node 20 or later. There is nothing to install.
+You need Node 22 or later. These checks need nothing else installed.
 
 ```bash
 npm run check
@@ -59,6 +60,18 @@ The first one checks the tokens, their contrast and the decision log. The second
 ```
 
 [`form-error.after.tsx`](examples/form-error.after.tsx) is the same component once the documents have been read.
+
+### See the components
+
+```bash
+npm install
+npm run storybook
+npm run test:stories
+```
+
+Button, text field, alert, tag and attended toggle, with every state and what each one is for. Each story is also a test: it has to render, play its steps and pass the accessibility rules in a real browser. The tests use the Chrome you already have.
+
+An agent can use it too. While Storybook is running, its MCP server at `http://localhost:6006/mcp` lists the components, their props and their examples, and runs the tests.
 
 ## What I learned
 
@@ -76,7 +89,9 @@ The tokens, the decisions and the catalogue are The Planner's. The guardrails, t
 
 ## What isn't here
 
-The app's code is private. The component names in the catalogue are the real ones, but the files they describe are not in this repository.
+The app's code is private. Five components have been rewritten here, with the same tokens, states and behaviour. The other names in the catalogue are the real ones, but their files are not in this repository.
+
+Those five are a second copy, and I already know what happens to second copies. `npm run drift` compares them with the app and names the ones that have changed since. It only runs on my machine, where both are.
 
 ## Using it for your own project
 
