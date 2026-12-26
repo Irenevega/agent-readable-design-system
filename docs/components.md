@@ -88,7 +88,7 @@ They look alike and do different jobs.
 | Type | Use | Interactive |
 |---|---|---|
 | Filter chip | Adds or removes a table filter | Yes |
-| Attendance tag | "Attended", "Going" (`tag.positive`). Only when the answer is yes: with 27 editions, marking every "no" would weigh too much | No |
+| Attendance tag | "Attended" (`tag.positive`) and "Going" (`tag.neutral`). Only when the answer is yes: with 27 editions, marking every "no" would weigh too much | No |
 | Current edition tag | A band that plays this year, seen from anywhere else. Solid light (`tag.neutral`) | No |
 | Data tag | Genre, day, country. Thin outline, monospaced | No |
 
@@ -193,7 +193,9 @@ They look alike and do different jobs.
 
 **Why it changes.** "Attended" makes no sense for something that hasn't happened yet. There it is an intention, not a memory.
 
-**Behaviour.** "Yes" is sage and "no" is rust. While the answer is loading neither is marked: for a moment it used to show a "no" that wasn't true.
+**Colour.** For a past edition, "yes" is sage and "no" is rust. For the next one there is no colour: "Going" is solid light and "Not going" is dark with a light border.
+
+**Behaviour.** While the answer is loading neither is marked: for a moment it used to show a "no" that wasn't true.
 
 **Accessibility.** `radiogroup`.
 
